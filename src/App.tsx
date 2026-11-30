@@ -13,6 +13,7 @@ import PartsPage from './course/Notes';
 import Guard from './components/Guard';
 import { IceBackground } from './ice/Ice';
 import Micro from './course/Micro';
+import Computer from './course/Computer';
 import { setLang, t, useLang } from './i18n';
 
 const nav = (): { href: string; key: string; label: string; zh: string; main?: boolean }[] => [
@@ -22,6 +23,7 @@ const nav = (): { href: string; key: string; label: string; zh: string; main?: b
   { href: '#/write', key: 'write', label: t('Письмо', 'Writing'), zh: '写', main: true },
   { href: '#/midterm', key: 'midterm', label: t('Мидтерм', 'Midterm'), zh: '考', main: true },
   { href: '#/micro', key: 'micro', label: t('Микроэкономика', 'Microeconomics'), zh: '经' },
+  { href: '#/computer', key: 'computer', label: t('Компьютер', 'Computer'), zh: '机' },
   { href: '#/pinyin', key: 'pinyin', label: t('Пиньинь', 'Pinyin'), zh: '拼' },
   { href: '#/tones', key: 'tones', label: t('Тоны', 'Tones'), zh: '声' },
   { href: '#/grammar', key: 'grammar', label: t('Грамматика', 'Grammar'), zh: '法' },
@@ -89,6 +91,7 @@ export default function App() {
       case 'cards': page = <Cards />; break;
       case 'midterm': page = <Midterm part={route[1]} sub={route[2]} />; break;
       case 'micro': page = <Micro part={route[1]} />; break;
+      case 'computer': page = <Computer />; break;
       case 'write': page = <WritePage go={route[1]} />; break;
       case 'parts': page = <PartsPage char={route[1]} />; break;
       case 'pinyin': page = <Pinyin />; break;
