@@ -752,3 +752,35 @@ a.mt-pdf:hover { border-color: var(--cyan); }
 .micro-filter { margin: 12px 0 14px; gap: 8px; flex-wrap: wrap; }
 .micro-keys { margin-top: 18px; }
 @media (hover: none), (max-width: 899px) { .micro-keys { display: none; } }
+
+/* ---------- computer basics (#/computer) ---------- */
+.comp .panel > p { line-height: 1.6; }
+.comp-tbl { overflow-x: auto; margin: 8px 0 12px; }
+.comp-tbl table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.comp-tbl th, .comp-tbl td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+.comp-tbl th { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-muted); }
+.comp-note { background: var(--blue-wash); border-radius: 14px; padding: 10px 14px; }
+.comp-lab { border: 1px solid var(--rule-soft); background: var(--sunk); border-radius: 18px; padding: 16px; margin-top: 12px; }
+.comp-lab h3 { margin: 0 0 10px; }
+.comp-bits { display: flex; gap: 6px; flex-wrap: wrap; }
+.comp-bit { width: 38px; height: 44px; border-radius: 10px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font: 700 18px var(--ui); font-variant-numeric: tabular-nums; cursor: pointer; }
+.comp-bit.on { background: var(--cyan-deep); border-color: var(--cyan-deep); color: #fff; }
+.comp-bit.gap { margin-left: 10px; }
+.comp-bit:focus-visible, .comp-row input:focus-visible, .comp-row select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.comp-out { margin: 10px 0 0; font-variant-numeric: tabular-nums; }
+.comp-out b { color: var(--cyan); letter-spacing: 1px; }
+.comp-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.comp-row input, .comp-row select { font: 500 15px var(--ui); padding: 6px 10px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.comp-row input { width: 90px; }
+.comp-flags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.comp-flag { min-width: 96px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--rule); background: var(--surface); text-align: center; font: 700 18px var(--ui); }
+.comp-flag small { display: block; font: 400 11px var(--ui); color: var(--ink-muted); }
+.comp-flag.on { background: var(--good); border-color: var(--good); color: #fff; }
+.comp-flag.on small { color: #fff; opacity: .85; }
+.comp-steps { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.comp-steps span { padding: 6px 12px; border: 1px solid var(--rule-soft); border-radius: 999px; font-size: 14px; }
+.comp-q { border-bottom: 1px solid var(--rule-soft); padding: 10px 0; }
+.comp-q summary { cursor: pointer; font-weight: 600; }
+.comp-q p { margin: 8px 0 0; }
+.comp .h3 { font-size: 22px; font-weight: 600; margin: 4px 0 10px; text-wrap: balance; }
+@media (max-width: 480px) { .comp-bits { gap: 3px; } .comp-bit { width: 30px; height: 40px; font-size: 16px; } .comp-bit.gap { margin-left: 8px; } }
