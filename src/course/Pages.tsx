@@ -100,6 +100,12 @@ export function Dashboard() {
         <Guard quiet><StudyActivity /></Guard>
       </Suspense>
 
+      <a className="panel mt-pdf dash-micro" href="#/exams">
+        <span className="mt-zh zh">试</span>
+        <div><h3>{t('🗓 Экзамены семестра', '🗓 This semester’s exams')}</h3>
+          <p className="muted small">{t('Линейная алгебра и калькулус 14 декабря, культура 8 января, микроэкономика 11 января, аудирование — подготовка ко всему в одном месте.', 'Linear algebra and calculus on 14 December, culture on 8 January, microeconomics on 11 January, listening — prepare for all of it in one place.')}</p></div>
+      </a>
+
       <a className="panel mt-pdf dash-micro" href="#/micro">
         <span className="mt-zh zh">经</span>
         <div><h3>{t('📈 Микроэкономика', '📈 Microeconomics')}</h3>

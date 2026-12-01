@@ -14,6 +14,9 @@ import Guard from './components/Guard';
 import { IceBackground } from './ice/Ice';
 import Micro from './course/Micro';
 import Computer from './course/Computer';
+import Exams from './course/Exams';
+import Culture from './course/Culture';
+import Linear from './course/Linear';
 import { setLang, t, useLang } from './i18n';
 
 const nav = (): { href: string; key: string; label: string; zh: string; main?: boolean }[] => [
@@ -21,7 +24,10 @@ const nav = (): { href: string; key: string; label: string; zh: string; main?: b
   { href: '#/course', key: 'course', label: t('Курс', 'Course'), zh: '课', main: true },
   { href: '#/cards', key: 'cards', label: t('Карточки', 'Cards'), zh: '卡', main: true },
   { href: '#/write', key: 'write', label: t('Письмо', 'Writing'), zh: '写', main: true },
-  { href: '#/midterm', key: 'midterm', label: t('Мидтерм', 'Midterm'), zh: '考', main: true },
+  { href: '#/midterm', key: 'midterm', label: t('Мидтерм', 'Midterm'), zh: '考' },
+  { href: '#/exams', key: 'exams', label: t('Экзамены', 'Exams'), zh: '试', main: true },
+  { href: '#/linear', key: 'linear', label: t('Линейная алгебра', 'Linear Algebra'), zh: '线' },
+  { href: '#/culture', key: 'culture', label: t('Культура', 'Culture'), zh: '文' },
   { href: '#/micro', key: 'micro', label: t('Микроэкономика', 'Microeconomics'), zh: '经' },
   { href: '#/computer', key: 'computer', label: t('Компьютер', 'Computer'), zh: '机' },
   { href: '#/pinyin', key: 'pinyin', label: t('Пиньинь', 'Pinyin'), zh: '拼' },
@@ -92,6 +98,9 @@ export default function App() {
       case 'midterm': page = <Midterm part={route[1]} sub={route[2]} />; break;
       case 'micro': page = <Micro part={route[1]} />; break;
       case 'computer': page = <Computer />; break;
+      case 'exams': page = <Exams part={route[1]} sub={route[2]} />; break;
+      case 'linear': page = <Linear part={route[1]} sub={route[2]} />; break;
+      case 'culture': page = <Culture part={route[1]} sub={route[2]} />; break;
       case 'write': page = <WritePage go={route[1]} />; break;
       case 'parts': page = <PartsPage char={route[1]} />; break;
       case 'pinyin': page = <Pinyin />; break;

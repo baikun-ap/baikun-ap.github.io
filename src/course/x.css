@@ -784,3 +784,26 @@ a.mt-pdf:hover { border-color: var(--cyan); }
 .comp-q p { margin: 8px 0 0; }
 .comp .h3 { font-size: 22px; font-weight: 600; margin: 4px 0 10px; text-wrap: balance; }
 @media (max-width: 480px) { .comp-bits { gap: 3px; } .comp-bit { width: 30px; height: 40px; font-size: 16px; } .comp-bit.gap { margin-left: 8px; } }
+
+/* ---------- exams calendar and Chinese culture ---------- */
+.exam-list { display: grid; gap: 14px; margin: 16px 0 24px; }
+@media (min-width: 900px) { .exam-list { grid-template-columns: repeat(2, 1fr); } }
+.exam-card .mt-zh { flex: none; }
+.exam-kind { font: 500 12px var(--ui); color: var(--cyan); border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
+.exam-when { margin: 0 0 6px; }
+.exam-soon { color: var(--cyan); font-weight: 600; }
+.cul-facts { padding-left: 20px; margin: 0 0 20px; display: grid; gap: 10px; line-height: 1.55; }
+.cul-zh { font-size: 18px; white-space: nowrap; }
+.cul-go { margin-top: 18px; }
+
+/* ---------- linear algebra: inline matrices ---------- */
+.mx { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 4px 3px; position: relative; padding: 0 6px; }
+.mx::before, .mx::after { content: ''; position: absolute; top: 0; bottom: 0; width: 5px; border: 1.5px solid currentColor; }
+.mx::before { left: 0; border-right: 0; }
+.mx::after { right: 0; border-left: 0; }
+.mx-det::before, .mx-det::after { width: 0; border-top: 0; border-bottom: 0; }
+.mx-grid { display: inline-grid; column-gap: 10px; row-gap: 1px; padding: 2px 3px; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.mx-grid > span { text-align: right; white-space: nowrap; }
+.micro-answer p, .micro-explain { overflow-x: auto; }
+.la-ch { margin: 26px 0 0; }
+.la-notes li { overflow-x: auto; }
