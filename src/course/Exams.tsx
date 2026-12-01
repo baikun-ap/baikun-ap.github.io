@@ -12,16 +12,16 @@ interface Exam { key: string; zh: string; ru: string; en: string; kind: 'final' 
 const EXAMS: Exam[] = [
   { key: 'linear', zh: '线', ru: 'Линейная алгебра', en: 'Linear Algebra', kind: 'final', date: '2026-12-14', href: '#/linear',
     note: { ru: 'Lay, «Linear Algebra and Its Applications»: конспекты и задачи по слайдам курса.', en: 'Lay, Linear Algebra and Its Applications: notes and problems from the course slides.' } },
-  { key: 'calc-mid', zh: '微', ru: 'Калькулус', en: 'Calculus', kind: 'midterm', date: '2026-12-14',
-    note: { ru: 'Жду файлы с материалами — раздел появится, как только они придут.', en: 'Waiting for the course files — the section appears once they arrive.' } },
+  { key: 'calc-mid', zh: '微', ru: 'Калькулус', en: 'Calculus', kind: 'midterm', date: '2026-12-14', href: '#/calculus',
+    note: { ru: 'Varberg, Purcell, Rigdon, «Calculus»: главы 1–3 — пределы, производная, её применения. Конспект, тест, задачи с решением.', en: 'Varberg, Purcell, Rigdon, Calculus: chapters 1–3 — limits, the derivative, its applications. Notes, quizzes, worked problems.' } },
   { key: 'culture', zh: '文', ru: 'Китайская культура', en: 'Chinese Culture', kind: 'final', date: '2027-01-08', href: '#/culture',
     note: { ru: 'Курс 中国文化概况: 13 тем (одежда — по слайдам), конспекты, термины, тесты и пробный тест.', en: 'The 中国文化概况 course: 13 topics (clothing from the slides), notes, terms, quizzes and a mock test.' } },
   { key: 'micro', zh: '经', ru: 'Микроэкономика', en: 'Microeconomics', kind: 'final', date: '2027-01-11', href: '#/micro',
     note: { ru: '4 задания × 20 вопросов, на экзамене 50 из них.', en: '4 assignments × 20 questions, 50 of them on the exam.' } },
   { key: 'listen', zh: '听', ru: 'Китайский: аудирование', en: 'Chinese Listening', kind: 'final', href: '#/exams/listen', when: { ru: 'дата уточняется', en: 'date to be confirmed' },
     note: { ru: '《汉语听力教程》 том 1, уроки 1–15: вопросы, диалоги, диктант, тоны.', en: '《汉语听力教程》 Book 1, lessons 1–15: questions, dialogues, dictation, tones.' } },
-  { key: 'calc-final', zh: '积', ru: 'Калькулус', en: 'Calculus', kind: 'final', when: { ru: 'январь, дата уточняется', en: 'January, date to be confirmed' },
-    note: { ru: 'Готовимся после мидтерма по тем же файлам.', en: 'Prepared after the midterm from the same files.' } },
+  { key: 'calc-final', zh: '积', ru: 'Калькулус', en: 'Calculus', kind: 'final', href: '#/calculus', when: { ru: 'январь, дата уточняется', en: 'January, date to be confirmed' },
+    note: { ru: 'Главы 1–5: ещё определённый интеграл и его применения (площади, объёмы, длина дуги).', en: 'Chapters 1–5: adds the definite integral and its applications (areas, volumes, arc length).' } },
 ];
 
 const DAY = 86_400_000;
