@@ -6,6 +6,7 @@ import { useVoiceStatus } from '../components/Speaker';
 import { Progress, Runner, WritePart, readLS, writeLS, useAt, type Result, type WriteWord } from './Write';
 import { speak, speakSequence, stopSpeaking } from '../lib/speech';
 import { t } from '../i18n';
+import { FINAL_REPLIES, FINAL_TALKS, finalDictation } from '../content/listening-final';
 
 /**
  * Listening midterm practice from 《汉语听力教程》 Book 1, lessons 6–8: hear a
@@ -14,8 +15,20 @@ import { t } from '../i18n';
  * voice reads everything; in dialogues the two speakers differ in pitch.
  */
 
+export type ListenMode = 'midterm' | 'final';
 const LESSONS = [6, 7, 8];
 const LS_SEL = 'baikun-listen-lessons';
+/**
+ * The final covers the whole book 1: lessons 6–8 keep the midterm set, the
+ * other lessons get the site's own questions on the textbook's words.
+ */
+const MODES = {
+  midterm: { lessons: LESSONS, ls: LS_SEL, base: '#/midterm/listen', up: '#/midterm' },
+  final: { lessons: Array.from({ length: 15 }, (_, k) => k + 1), ls: 'baikun-listen-final-lessons', base: '#/exams/listen', up: '#/exams' },
+} as const;
+const pageTag = (lesson: number, page: number) => (page
+  ? t(`урок ${lesson} · стр. ${page}`, `lesson ${lesson} · p. ${page}`)
+  : t(`урок ${lesson}`, `lesson ${lesson}`));
 const PITCH = { 男: 0.75, 女: 1.3 } as const;
 
 const PARTS = [
@@ -46,24 +59,27 @@ function useVoice() {
   };
 }
 
-export default function Listening({ sub }: { sub?: string }) {
+export default function Listening({ sub, mode = 'midterm' }: { sub?: string; mode?: ListenMode }) {
+  const M = MODES[mode];
+  const lessons: readonly number[] = M.lessons;
+  const final = mode === 'final';
   const [sel, setSelState] = useState<number[]>(() => {
-    const s = readLS(LS_SEL)?.split(',').map(Number).filter((n) => LESSONS.includes(n));
-    return s?.length ? s : LESSONS;
+    const s = readLS(M.ls)?.split(',').map(Number).filter((n) => lessons.includes(n));
+    return s?.length ? s : [...lessons];
   });
-  const setSel = (s: number[]) => { setSelState(s); writeLS(LS_SEL, s.join(',')); };
+  const setSel = (s: number[]) => { setSelState(s); writeLS(M.ls, s.join(',')); };
   const lists = useMemo(() => ({
-    reply: REPLIES.filter((x) => sel.includes(x.lesson)),
-    talk: TALKS.filter((x) => sel.includes(x.lesson)),
-    write: DICTATION.filter((x) => sel.includes(x.lesson)),
-  }), [sel]);
+    reply: (final ? [...REPLIES, ...FINAL_REPLIES] : REPLIES).filter((x) => sel.includes(x.lesson)),
+    talk: (final ? [...TALKS, ...FINAL_TALKS] : TALKS).filter((x) => sel.includes(x.lesson)),
+    write: (final ? [...DICTATION, ...finalDictation()] : DICTATION).filter((x) => sel.includes(x.lesson)),
+  }), [sel, final]);
 
-  const back = { backHref: '#/midterm/listen', backLabel: t('К аудированию', 'Back to listening') };
+  const back = { backHref: M.base, backLabel: t('К аудированию', 'Back to listening') };
   const part = PARTS.find((p) => p.key === sub);
   if (part) {
     return (
       <div className="page narrow mt paper">
-        <a className="back" href="#/midterm/listen">← {t('Аудирование', 'Listening')}</a>
+        <a className="back" href={M.base}>← {t('Аудирование', 'Listening')}</a>
         <h1 className="serif h2 zh-title">{part.zh}</h1>
         <p className="muted">{t(part.ru, part.en)}</p>
         {part.key === 'reply' && <Runner key={`r${sel}`} {...back} make={() => shuffle(lists.reply)} run={(items, done, start, onAt) => <ChoicePart items={items} kind="reply" onFinish={done} start={start} onAt={onAt} />} />}
@@ -75,40 +91,41 @@ export default function Listening({ sub }: { sub?: string }) {
       </div>
     );
   }
-  if (sub === 'all') return <All lists={lists} />;
+  if (sub === 'all') return <All lists={lists} base={M.base} />;
 
   const count: Record<Key, number> = { tones: TONES.length, blanks: BLANKS.length, reply: lists.reply.length, talk: lists.talk.length, write: lists.write.length, fill: FILL_TEXTS.length };
   return (
     <div className="page mt">
-      <a className="back" href="#/midterm">← {t('Мидтерм', 'Midterm')}</a>
+      <a className="back" href={M.up}>← {final ? t('Экзамены', 'Exams') : t('Мидтерм', 'Midterm')}</a>
       <span className="eyebrow">{t('听力 · АУДИРОВАНИЕ', '听力 · LISTENING')}</span>
-      <h1 className="serif h1">{t('Мидтерм по аудированию', 'Listening midterm')}</h1>
-      <p className="muted lead">{t('《汉语听力教程》 том 1. Разделы 一, 二 и диктант уроков 6–7, диалоги урока 8 — тексты домашних записей со слайдов преподавателя. Вопросы уроков 6–8 написаны сайтом под варианты ответов книги. Всё читает китайский голос сайта: в диалогах мужчина ниже, женщина выше.', '《汉语听力教程》 Book 1. Parts 一 and 二, the lesson 6–7 dictation and the lesson 8 dialogues use the homework recordings’ texts from the teacher’s slides. The lesson 6–8 questions are written by the site for the book’s answer options. The site’s Chinese voice reads everything: in dialogues the man is lower, the woman higher.')}</p>
+      <h1 className="serif h1">{final ? t('Файнал по аудированию', 'Listening final') : t('Мидтерм по аудированию', 'Listening midterm')}</h1>
+      {final && <p className="muted lead">{t('《汉语听力教程》 том 1, уроки 1–15. Уроки 1–4 и 6–13 — задания книги: варианты ответов из книги, со страницей; что звучит на записи, сайт написал сам, потому что в книге этого нет. Урока 5 с выбором ответа в книге нет. Уроков 14–15 нет в PDF, их вопросы пока написаны сайтом. Диктант — все слова учебника. Выбери уроки ниже.', '《汉语听力教程》 Book 1, lessons 1–15. Lessons 1–4 and 6–13 are the book’s tasks: the book’s answer options, with the page; what is spoken is written by the site, as the book does not print it. Lesson 5 has no choice task in the book. Lessons 14–15 are not in the PDF, so their questions are still the site’s own. The dictation uses every word of the textbook. Pick the lessons below.')}</p>}
+      {!final && <p className="muted lead">{t('《汉语听力教程》 том 1. Разделы 一, 二 и диктант уроков 6–7, диалоги урока 8 — тексты домашних записей со слайдов преподавателя. Вопросы уроков 6–8 написаны сайтом под варианты ответов книги. Всё читает китайский голос сайта: в диалогах мужчина ниже, женщина выше.', '《汉语听力教程》 Book 1. Parts 一 and 二, the lesson 6–7 dictation and the lesson 8 dialogues use the homework recordings’ texts from the teacher’s slides. The lesson 6–8 questions are written by the site for the book’s answer options. The site’s Chinese voice reads everything: in dialogues the man is lower, the woman higher.')}</p>}
 
       <section className="panel mt-lessons">
         <span className="small muted">{t('Уроки', 'Lessons')}</span>
         <div className="row">
-          {LESSONS.map((n) => {
+          {lessons.map((n) => {
             const on = sel.includes(n);
-            return <button key={n} className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => setSel(on ? (sel.length > 1 ? sel.filter((x) => x !== n) : sel) : [...sel, n].sort())}>{n}</button>;
+            return <button key={n} className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => setSel(on ? (sel.length > 1 ? sel.filter((x) => x !== n) : sel) : [...sel, n].sort((a, b) => a - b))}>{n}</button>;
           })}
         </div>
       </section>
 
       <div className="paper-list">
         {PARTS.map((p, k) => (
-          <a key={p.key} className="panel paper-sec" href={`#/midterm/listen/${p.key}`}>
+          <a key={p.key} className="panel paper-sec" href={`${M.base}/${p.key}`}>
             <span className="paper-n zh">{['一', '二', '三', '四', '五', '六'][k]}</span>
             <div><h3 className="zh">{p.zh.slice(2)}</h3><p className="small muted">{t(p.ru, p.en)} · {count[p.key]}</p></div>
           </a>
         ))}
       </div>
-      <a className="btn primary lg" href="#/midterm/listen/all">{t('Всё подряд: тоны, слоги, вопросы, диалоги, диктант, текст', 'All in a row: tones, syllables, questions, dialogues, dictation, text')}</a>
+      <a className="btn primary lg" href={`${M.base}/all`}>{t('Всё подряд: тоны, слоги, вопросы, диалоги, диктант, текст', 'All in a row: tones, syllables, questions, dialogues, dictation, text')}</a>
     </div>
   );
 }
 
-const toWord = (x: (typeof DICTATION)[number]): WriteWord => ({ zh: x.zh, py: x.py, ru: t(x.ru, x.en), lesson: x.lesson, tag: t(`урок ${x.lesson} · стр. ${x.page}`, `lesson ${x.lesson} · p. ${x.page}`) });
+const toWord = (x: (typeof DICTATION)[number]): WriteWord => ({ zh: x.zh, py: x.py, ru: t(x.ru, x.en), lesson: x.lesson, tag: pageTag(x.lesson, x.page) });
 
 /* ---------- choose an answer after listening ---------- */
 
@@ -138,7 +155,7 @@ function ChoicePart<T extends Reply | Talk>({ items, kind, onFinish, start, onAt
     <div className="quiz">
       <Progress i={i} n={items.length} />
       <div className="q-prompt">
-        <p className="q-ask small">{t(`Урок ${q.lesson} · стр. ${q.page} · №${q.n}`, `Lesson ${q.lesson} · p. ${q.page} · No. ${q.n}`)}</p>
+        <p className="q-ask small">{q.page ? t(`Урок ${q.lesson} · стр. ${q.page} · №${q.n}`, `Lesson ${q.lesson} · p. ${q.page} · No. ${q.n}`) : t(`Урок ${q.lesson} · №${q.n}`, `Lesson ${q.lesson} · No. ${q.n}`)}</p>
         <VoiceWarning />
         <button className="btn lg ls-play" onClick={play}>▶ {kind === 'reply' ? t('Послушать вопрос', 'Play the question') : t('Послушать диалог', 'Play the dialogue')}</button>
       </div>
@@ -324,14 +341,14 @@ function BlankPart({ items, onDone }: { items: BlankItem[]; onDone?: (s: { got: 
 
 /* ---------- everything in a row ---------- */
 
-function All({ lists }: { lists: { reply: Reply[]; talk: Talk[]; write: (typeof DICTATION)[number][] } }) {
+function All({ lists, base }: { lists: { reply: Reply[]; talk: Talk[]; write: (typeof DICTATION)[number][] }; base: string }) {
   const [plan] = useState(() => ({ tones: shuffle(TONES).slice(0, 12), blanks: shuffle(BLANKS).slice(0, 5), reply: shuffle(lists.reply).slice(0, 10), talk: shuffle(lists.talk).slice(0, 10), write: shuffle(lists.write).slice(0, 10).map(toWord) }));
   const [stage, setStage] = useState(0);
   const [scores, setScores] = useState<{ got: number; max: number }[]>([]);
   const done = (s: { got: number; max: number }) => { setScores([...scores, s]); setStage(stage + 1); window.scrollTo(0, 0); };
   const head = (
     <>
-      <a className="back" href="#/midterm/listen">← {t('Аудирование', 'Listening')}</a>
+      <a className="back" href={base}>← {t('Аудирование', 'Listening')}</a>
       <h1 className="serif h2">{t('Всё подряд', 'All in a row')}</h1>
     </>
   );
@@ -343,7 +360,7 @@ function All({ lists }: { lists: { reply: Reply[]; talk: Talk[]; write: (typeof 
         <div className="result">
           <div className={`result-num ${pct < 80 ? 'bad' : ''}`}>{pct}%</div>
           <ul className="mt-score">{PARTS.map((p, k) => <li key={p.key}><span className="zh">{p.zh}</span><b>{scores[k].got}/{scores[k].max}</b></li>)}</ul>
-          <div className="row center"><a className="btn primary" href="#/midterm/listen">{t('К аудированию', 'Back to listening')}</a></div>
+          <div className="row center"><a className="btn primary" href={base}>{t('К аудированию', 'Back to listening')}</a></div>
         </div>
       </div>
     );

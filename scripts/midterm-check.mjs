@@ -33,7 +33,7 @@ await go('midterm');
 await page.screenshot({ path: `${OUT}/hub.png`, fullPage: true });
 check((await page.locator('.mt-part').count()) === 3, 'hub shows three parts');
 check(await page.locator('text=Все 178 слов').isVisible(), 'writing covers all 178 words of lessons 1–8');
-check((await page.locator('.x-tabs a[href="#/midterm"]').count()) === 1, 'midterm has its own tab');
+check((await page.locator('.x-tabs a[href="#/exams"]').count()) === 1 && (await page.locator('.x-nav a[href="#/midterm"]').count()) === 1, 'exams have their own tab, the midterm stays in the menu');
 
 // Narrow to lesson 1 (12 words) to keep the walk short.
 for (const n of [2, 3, 4, 5, 6, 7, 8]) await page.click(`.mt-lessons .chip:text-is("${n}")`);

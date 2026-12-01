@@ -116,7 +116,7 @@ function Shell({ title, children }: { title: string; children: ReactNode }) {
 
 /* ---------- one question at a time ---------- */
 
-function MicroPart({ items, onFinish, start, onAt }: { items: MicroQ[]; onFinish: (r: Result & { missed: MicroQ[] }) => void; start?: number; onAt?: (i: number) => void }) {
+export function MicroPart({ items, onFinish, start, onAt, fmt = (s: string) => s }: { items: MicroQ[]; onFinish: (r: Result & { missed: MicroQ[] }) => void; start?: number; onAt?: (i: number) => void; fmt?: (s: string) => ReactNode }) {
   const { actions } = useCourseCtx();
   const [i, setI] = useAt(start, onAt);
   const [picked, setPicked] = useState<number | null>(null);
@@ -161,23 +161,23 @@ function MicroPart({ items, onFinish, start, onAt }: { items: MicroQ[]; onFinish
       <Progress i={i} n={items.length} />
       <div className="q-prompt micro-q">
         <span className="small muted">{q.id.toUpperCase()}</span>
-        <p className="micro-text">{q.q}</p>
+        <p className="micro-text">{fmt(q.q)}</p>
         {q.ru && <p className="small muted">{q.ru}</p>}
       </div>
       {choice ? (
         <div className="opts micro-opts">
           {q.options!.map((o, k) => (
             <button key={k} className={`opt ${picked !== null ? (k === q.answer ? 'ok' : k === picked ? 'bad' : 'dim') : ''}`} disabled={picked !== null} onClick={() => pick(k)}>
-              <b>{LETTERS[k]}.</b> {o}
+              <b>{LETTERS[k]}.</b> {fmt(o)}
             </button>
           ))}
         </div>
       ) : shown ? (
-        <div className="panel micro-answer"><span className="small muted">{t('Ответ', 'Answer')}</span><p>{String(q.answer)}</p></div>
+        <div className="panel micro-answer"><span className="small muted">{t('Ответ', 'Answer')}</span><p>{fmt(String(q.answer))}</p></div>
       ) : null}
-      {(decided || shown) && q.explain && <p className="micro-explain small">{q.explain}</p>}
+      {(decided || shown) && q.explain && <p className="micro-explain small">{fmt(q.explain)}</p>}
       <div className="quiz-foot">
-        {decided ? <><span className={`verdict ${ok ? 'ok' : 'no'}`}>{ok ? t('Верно!', 'Correct!') : choice ? `${t('Ответ', 'Answer')}: ${answerText(q)}` : t('Повторим позже', 'We’ll come back to it')}</span>
+        {decided ? <><span className={`verdict ${ok ? 'ok' : 'no'}`}>{ok ? t('Верно!', 'Correct!') : choice ? <>{t('Ответ', 'Answer')}: {fmt(answerText(q))}</> : t('Повторим позже', 'We’ll come back to it')}</span>
           <button className="btn primary" onClick={next} autoFocus>{t('Дальше', 'Next')}</button></>
           : !choice && shown ? <div className="row"><button className="btn" onClick={() => grade(false)}>{t('Не знал', 'Didn’t know')}</button><button className="btn primary" onClick={() => grade(true)}>{t('Знал', 'Knew it')}</button></div>
           : !choice ? <button className="btn primary" onClick={() => setShown(true)}>{t('Показать ответ', 'Show the answer')}</button>

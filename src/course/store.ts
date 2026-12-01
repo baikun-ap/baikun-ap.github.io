@@ -56,7 +56,7 @@ export interface CourseState {
   days: Record<string, number>; // day -> answers given
   right?: Record<string, number>; // day -> answers given correctly
   reviews?: Record<string, number>; // day -> flashcards reviewed
-  micro?: Record<string, MicroMark>; // microeconomics question id -> its last result
+  micro?: Record<string, MicroMark>; // quiz question id (microeconomics; culture "cul-…"; linear algebra "la-…"; calculus "ca-…") -> its last result
   settings: CourseSettings;
 }
 
