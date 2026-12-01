@@ -27,6 +27,7 @@ const nav = (): { href: string; key: string; label: string; zh: string; main?: b
   { href: '#/write', key: 'write', label: t('Письмо', 'Writing'), zh: '写', main: true },
   { href: '#/midterm', key: 'midterm', label: t('Мидтерм', 'Midterm'), zh: '考' },
   { href: '#/exams', key: 'exams', label: t('Экзамены', 'Exams'), zh: '试', main: true },
+  { href: '#/exams/listen', key: 'listen', label: t('Аудирование', 'Listening'), zh: '听' },
   { href: '#/linear', key: 'linear', label: t('Линейная алгебра', 'Linear Algebra'), zh: '线' },
   { href: '#/calculus', key: 'calculus', label: t('Калькулус', 'Calculus'), zh: '微' },
   { href: '#/culture', key: 'culture', label: t('Культура', 'Culture'), zh: '文' },
@@ -88,7 +89,7 @@ export default function App() {
   }, [theme]);
 
   const head = route[0] ?? '';
-  const active = head === 'lesson' ? 'course' : head;
+  const active = head === 'lesson' ? 'course' : head === 'exams' && route[1] === 'listen' ? 'listen' : head;
   const due = state ? dueCards(state.cards).length : 0;
 
   let page = null;
