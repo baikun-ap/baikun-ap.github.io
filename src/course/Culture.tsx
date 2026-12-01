@@ -32,6 +32,7 @@ export default function Culture({ part, sub }: { part?: string; sub?: string }) 
   if (topic) {
     return (
       <Shell title={t(topic.title.ru, topic.title.en)} back="#/culture">
+        {topic.slides && <p className="small cul-badge">{t('По слайдам курса SCUT 中国文化概况. ★ — то, что выделено на слайдах.', 'From the SCUT 中国文化概况 course slides. ★ — highlighted on the slides.')}</p>}
         <ul className="cul-facts">{topic.facts.map((x, k) => <li key={k}>{t(x.ru, x.en)}</li>)}</ul>
         <h2 className="h3">{t('Термины', 'Key terms')}</h2>
         <div className="comp-tbl"><table>
@@ -52,8 +53,8 @@ export default function Culture({ part, sub }: { part?: string; sub?: string }) 
       <span className="eyebrow">{t('中国文化 · КИТАЙСКАЯ КУЛЬТУРА', '中国文化 · CHINESE CULTURE')}</span>
       <h1 className="serif h1">{t('Китайская культура', 'Chinese Culture')}</h1>
       <p className="muted lead">{t(
-        'Файнал 8 января. Учебник не назван, поэтому темы взяты из обычной программы 中国概况 для иностранных студентов в Китае. Конспекты и вопросы написаны сайтом; вопросы на английском, как на курсе, с переводом.',
-        'Final on 8 January. No textbook was named, so the topics follow the usual 中国概况 course for international students in China. Notes and questions are the site’s own; questions are in English, as in the course, with a Russian gloss.')}</p>
+        'Файнал 8 января. Курс SCUT 中国文化概况: тема «Одежда» сделана по слайдам курса, остальные — по обычной программе для иностранных студентов в Китае и будут сверяться со слайдами, когда они придут. Вопросы на английском, как на курсе, с переводом.',
+        'Final on 8 January. SCUT course 中国文化概况: the clothing topic follows the course slides; the others follow the usual syllabus for international students in China and will be matched to the slides as they arrive. Questions are in English, as in the course, with a Russian gloss.')}</p>
       <section className="stats">
         <div className="stat"><b>{all.length}</b><span>{t('вопросов', 'questions')}</span></div>
         <div className="stat"><b>{known}</b><span>{t('отвечены верно', 'answered right')}</span></div>
@@ -66,7 +67,7 @@ export default function Culture({ part, sub }: { part?: string; sub?: string }) 
           return (
             <a key={x.id} className="panel mt-part" href={`#/culture/${x.id}`}>
               <span className="mt-zh zh">{x.zh}</span>
-              <div><h3>{t(x.title.ru, x.title.en)}</h3>
+              <div><h3>{t(x.title.ru, x.title.en)}{x.slides && <span className="exam-kind">{t('слайды курса', 'course slides')}</span>}</h3>
                 <p className="muted small">{t(`${x.questions.length} вопросов · верно ${ok}`, `${x.questions.length} questions · ${ok} right`)}</p>
                 <span className="bar micro-bar"><span style={{ width: `${(ok / x.questions.length) * 100}%` }} /></span></div>
             </a>

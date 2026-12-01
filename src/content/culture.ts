@@ -19,6 +19,8 @@ export interface CultureTopic {
   facts: Bi[];
   terms: Term[];
   questions: MicroQ[];
+  /** Built on the course's own slides (SCUT 中国文化概况), not only on the usual syllabus. */
+  slides?: boolean;
 }
 
 const f = (ru: string, en: string): Bi => ({ ru, en });
@@ -27,6 +29,50 @@ const tm = (zh: string, py: string, en: string, ru: string): Term => ({ zh, py, 
 const q = (id: string, text: string, ru: string, options: string[], a: number, explain: string): MicroQ => ({ id, q: text, ru, options, answer: a, explain });
 
 export const CULTURE: CultureTopic[] = [
+  {
+    id: 'clothing', zh: '衣', slides: true, title: f('Китайская одежда', 'Chinese clothing'),
+    facts: [
+      f('Лекция из трёх частей: 1) развитие китайской одежды; 2) её отличительные черты — шёлк и вышивка; 3) типичные костюмы.', 'The lecture has three parts: 1) the development of Chinese clothing; 2) its distinct features — silk and embroidery; 3) typical Chinese costumes.'),
+      f('Ханьфу 汉服 — традиционная одежда ханьцев: запахнутый воротник 交领, запах на правую сторону 右衽 (как буква «y»), широкие рукава, пояс. Обычай: с приходом новой династии меняли стиль одежды народа. При Цин — маньчжурская одежда: халат 长袍, куртка магуа 马褂.', 'Hanfu 汉服 is the traditional dress of the Han: a crossed collar 交领 closing to the right 右衽 (a “y” shape), wide sleeves, a sash. Custom: when a new dynasty was established, the style of the people’s clothes was changed. Under the Qing — Manchu dress: the long gown 长袍 and the magua jacket 马褂.'),
+      f('Шёлк 丝绸: Китай — родина шёлка. Легенда: Лэйцзу 嫘祖, жена Жёлтого императора, научила разводить шелкопряда. Главный шёлковый край — низовья Янцзы, Сучжоу и Ханчжоу (Ханчжоу — «столица шёлка» 丝绸之府). Уточни по слайду, какой ответ дал преподаватель.', 'Silk 丝绸: China is the home of silk. Legend: Leizu 嫘祖, wife of the Yellow Emperor, taught people to raise silkworms. The main silk region is the lower Yangtze — Suzhou and Hangzhou (Hangzhou is “the home of silk” 丝绸之府). Check the slide for the teacher’s exact answer.'),
+      f('Как делают шёлк: шелкопряд ест листья шелковицы 桑叶 → плетёт кокон → коконы варят (размягчить и убить куколку) → разматывают нить → скручивают в пряжу → красят → ткут. Нить одного кокона — около 1000 м (источники дают 800–1500 м).', 'How silk is made: silkworms eat mulberry leaves 桑叶 → spin cocoons → the cocoons are boiled (to soften them and kill the pupa) → the filament is unwound (reeled) → twisted into thread → dyed → woven. One cocoon gives a filament of about 1,000 m (sources give 800–1,500 m).'),
+      f('Шёлковый путь 丝绸之路: торговый путь из Чанъаня (Сиань) через Центральную Азию до Средиземноморья, открыт при Хань (Чжан Цянь). Название придумал немецкий географ Фердинанд фон Рихтгофен в 1877.', 'The Silk Road 丝绸之路: a trade route from Chang’an (Xi’an) across Central Asia to the Mediterranean, opened under the Han (Zhang Qian). The name was coined by the German geographer Ferdinand von Richthofen in 1877.'),
+      f('Вышивка 刺绣 — ремесло: цветы, птицы, пейзажи на шёлке; ей больше 2000 лет, у разных регионов и народов свой стиль. ★ Четыре самые известные: сучжоуская 苏绣 — тонкие стежки; сычуаньская 蜀绣 — простота; хунаньская 湘绣 — богатые цвета; гуандунская 粤绣 — сложные узоры.', 'Embroidery 刺绣 is a handicraft of flowers, birds and scenery on silk; it dates back over 2,000 years and has distinct regional and ethnic styles. ★ The four most famous: Suzhou 苏绣 — delicate stitches; Sichuan 蜀绣 — simplicity; Hunan 湘绣 — rich colours; Guangdong 粤绣 — complicated patterns.'),
+      f('★ Френч-«чжуншань» 中山装 (Chinese tunic suit) — форма, которую любил носить и советовал всем д-р Сунь Ятсен 孙中山. Революция 1911 под его руководством свергла Цин и основала Китайскую Республику; члены Гоминьдана предложили сменить национальный костюм. Сунь взял за основу повседневную одежду, распространённую в Гуандуне, с изменениями. Символы (часто спрашивают): 4 кармана — 4 добродетели 礼义廉耻, 5 пуговиц спереди — 5 ветвей власти, 3 пуговицы на рукаве — «Три народных принципа» 三民主义.', '★ The Chinese tunic suit 中山装 was a uniform that Dr. Sun Yat-sen 孙中山 liked to wear and recommended to the whole country. The 1911 Revolution he led overthrew the Qing and founded the Republic of China; members of his Kuomintang proposed a change to the national costume. Dr. Sun favoured the casual dress prevalent in Guangdong, with certain modifications. Symbols (often asked): 4 pockets — the 4 virtues 礼义廉耻, 5 front buttons — the 5 branches of government, 3 cuff buttons — the Three Principles of the People 三民主义.'),
+      f('Ципао 旗袍 — от одежды маньчжурских «знамённых» 旗人; современный облегающий вид — Шанхай 1920–30-х: высокий воротник, разрезы по бокам. Таншуан 唐装 — куртка со стоячим воротником и пуговицами-узелками 盘扣, выросла из цинского магуа; «Тан» — от «танских людей» (так называли китайцев за границей); прославилась на саммите АТЭС 2001 в Шанхае.', 'The qipao 旗袍 (cheongsam) grew from the dress of the Manchu “banner people” 旗人; its modern fitted form comes from 1920s–30s Shanghai: high collar, side slits. The Tang suit 唐装 is a jacket with a mandarin collar and knot buttons 盘扣, developed from the Qing magua; “Tang” refers to “Tang people”, a name for Chinese abroad; it became famous at the 2001 APEC summit in Shanghai.'),
+    ],
+    terms: [
+      tm('汉服', 'Hànfú', 'Hanfu, Han clothing', 'ханьфу'),
+      tm('丝绸', 'sīchóu', 'silk', 'шёлк'),
+      tm('刺绣', 'cìxiù', 'embroidery', 'вышивка'),
+      tm('苏绣', 'Sūxiù', 'Suzhou embroidery', 'сучжоуская вышивка'),
+      tm('湘绣', 'Xiāngxiù', 'Hunan embroidery', 'хунаньская вышивка'),
+      tm('蜀绣', 'Shǔxiù', 'Sichuan embroidery', 'сычуаньская вышивка'),
+      tm('粤绣', 'Yuèxiù', 'Guangdong embroidery', 'гуандунская вышивка'),
+      tm('中山装', 'Zhōngshān zhuāng', 'Chinese tunic suit', 'френч чжуншань'),
+      tm('旗袍', 'qípáo', 'qipao, cheongsam', 'ципао'),
+      tm('唐装', 'Tángzhuāng', 'Tang suit', 'таншуан'),
+    ],
+    questions: [
+      q('cul-cl-1', 'The Chinese tunic suit 中山装 was a uniform that ___ liked to wear and recommended to the people of the country.', 'Френч 中山装 любил носить и советовал всем…', ['Mao Zedong', 'Dr. Sun Yat-sen', 'Emperor Qianlong', 'Deng Xiaoping'], 1, 'Zhongshan 中山 is Sun Yat-sen’s name — 孙中山. (On the slide this name is highlighted.)'),
+      q('cul-cl-2', 'The 1911 Revolution led by Dr. Sun Yat-sen…', 'Революция 1911 под руководством Сунь Ятсена…', ['overthrew the Ming and founded the Qing', 'overthrew the Qing and founded the Republic of China', 'founded the People’s Republic', 'ended the Opium War'], 1, 'Xinhai Revolution: end of the Qing, Republic of China from 1912.'),
+      q('cul-cl-3', 'For the tunic suit, Dr. Sun favoured the casual dress prevalent in which province, with modifications?', 'Повседневную одежду какой провинции Сунь взял за основу френча?', ['Zhejiang', 'Guangdong', 'Sichuan', 'Shandong'], 1, 'Guangdong — Sun Yat-sen was himself from Xiangshan (Zhongshan), Guangdong.'),
+      q('cul-cl-4', 'In ancient China, when a new dynasty was established, it was customary to…', 'В древнем Китае при установлении новой династии было принято…', ['move the capital to Xi’an', 'change the style of the people’s clothes', 'ban silk', 'rewrite the Analects'], 1, 'A new dynasty marked itself with a new dress style.'),
+      q('cul-cl-5', 'Which is NOT one of the four most famous types of Chinese embroidery?', 'Что НЕ входит в четыре знаменитые вышивки?', ['Suzhou 苏绣', 'Hunan 湘绣', 'Beijing 京绣', 'Guangdong 粤绣'], 2, 'The four: Sichuan 蜀绣, Suzhou 苏绣, Hunan 湘绣 and Guangdong 粤绣.'),
+      q('cul-cl-6', 'Suzhou embroidery 苏绣 is famous for its…', 'Сучжоуская вышивка 苏绣 знаменита…', ['simplicity', 'delicate stitches', 'rich colours', 'complicated patterns'], 1, 'Sichuan — simplicity; Suzhou — delicate stitches; Hunan — rich colours; Guangdong — complicated patterns.'),
+      q('cul-cl-7', 'Hunan embroidery 湘绣 is famous for its…', 'Хунаньская вышивка 湘绣 знаменита…', ['rich colours', 'simplicity', 'delicate stitches', 'gold thread only'], 0, 'Hunan — rich colours.'),
+      q('cul-cl-8', 'Guangdong embroidery 粤绣 is famous for its…', 'Гуандунская вышивка 粤绣 знаменита…', ['simplicity', 'delicate stitches', 'complicated patterns', 'black-and-white style'], 2, 'Guangdong — complicated patterns.'),
+      q('cul-cl-9', 'Sichuan embroidery 蜀绣 is famous for its…', 'Сычуаньская вышивка 蜀绣 знаменита…', ['simplicity', 'rich colours', 'complicated patterns', 'delicate stitches'], 0, 'Sichuan — simplicity.'),
+      q('cul-cl-10', 'Chinese embroidery dates back…', 'Китайской вышивке…', ['about 200 years', 'about 500 years', 'over 2,000 years', 'only to the Qing dynasty'], 2, 'Over 2,000 years, with distinct regional and ethnic characteristics.'),
+      q('cul-cl-11', 'Silkworms feed on the leaves of…', 'Шелкопряд питается листьями…', ['the tea plant', 'the mulberry tree', 'bamboo', 'the lotus'], 1, 'Mulberry 桑 leaves; then the worm spins its cocoon.'),
+      q('cul-cl-12', 'Which order of silk-making is right?', 'Какой порядок изготовления шёлка верный?', ['cocoon → boil → unwind the thread → weave', 'weave → boil → cocoon → dye', 'unwind → cocoon → boil → weave', 'boil the leaves → spin → cocoon'], 0, 'Raise silkworms → cocoons → boil → reel (unwind) → twist → dye → weave.'),
+      q('cul-cl-13', 'Roughly how long a silk filament can be unwound from one cocoon?', 'Примерно какой длины нить можно размотать с одного кокона?', ['about 10 m', 'about 100 m', 'about 1,000 m', 'about 10 km'], 2, 'Around 1,000 m; sources give 800–1,500 m.'),
+      q('cul-cl-14', 'Who gave the Silk Road its name, and when?', 'Кто и когда дал название «Шёлковый путь»?', ['Marco Polo, 1295', 'Ferdinand von Richthofen, 1877', 'Zhang Qian, 138 BC', 'Sun Yat-sen, 1911'], 1, 'The German geographer Richthofen coined “Seidenstraße” in 1877; the route itself opened under the Han with Zhang Qian.'),
+      q('cul-cl-15', 'According to legend, who first taught people to raise silkworms?', 'По легенде, кто научил людей разводить шелкопряда?', ['Leizu, wife of the Yellow Emperor', 'Chang’e', 'Confucius', 'Empress Wu Zetian'], 0, 'Leizu 嫘祖.'),
+      q('cul-cl-16', 'The qipao 旗袍 grew out of the clothing of…', 'Ципао 旗袍 выросло из одежды…', ['the Han scholars', 'the Manchu “banner people”', 'Tang court ladies', 'Mongol soldiers'], 1, '旗人 = banner people of the Qing; the modern fitted qipao comes from 1920s Shanghai.'),
+      q('cul-cl-17', 'The four pockets of the Zhongshan suit are said to stand for…', 'Четыре кармана френча чжуншань символизируют…', ['the four seasons', 'the four virtues 礼义廉耻', 'the four great inventions', 'the four classic novels'], 1, 'Propriety, justice, honesty, sense of shame; 5 front buttons — the 5 branches of government; 3 cuff buttons — the Three Principles of the People.'),
+    ],
+  },
   {
     id: 'geo', zh: '地', title: f('Земля и люди', 'Land and people'),
     facts: [

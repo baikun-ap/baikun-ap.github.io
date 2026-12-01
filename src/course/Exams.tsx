@@ -15,7 +15,7 @@ const EXAMS: Exam[] = [
   { key: 'calc-mid', zh: '微', ru: 'Калькулус', en: 'Calculus', kind: 'midterm', date: '2026-12-14',
     note: { ru: 'Жду файлы с материалами — раздел появится, как только они придут.', en: 'Waiting for the course files — the section appears once they arrive.' } },
   { key: 'culture', zh: '文', ru: 'Китайская культура', en: 'Chinese Culture', kind: 'final', date: '2027-01-08', href: '#/culture',
-    note: { ru: '12 тем курса 中国概况: конспекты, термины, тесты и пробный тест.', en: '12 topics of the 中国概况 course: notes, terms, quizzes and a mock test.' } },
+    note: { ru: 'Курс 中国文化概况: 13 тем (одежда — по слайдам), конспекты, термины, тесты и пробный тест.', en: 'The 中国文化概况 course: 13 topics (clothing from the slides), notes, terms, quizzes and a mock test.' } },
   { key: 'micro', zh: '经', ru: 'Микроэкономика', en: 'Microeconomics', kind: 'final', date: '2027-01-11', href: '#/micro',
     note: { ru: '4 задания × 20 вопросов, на экзамене 50 из них.', en: '4 assignments × 20 questions, 50 of them on the exam.' } },
   { key: 'listen', zh: '听', ru: 'Китайский: аудирование', en: 'Chinese Listening', kind: 'final', href: '#/exams/listen', when: { ru: 'дата уточняется', en: 'date to be confirmed' },

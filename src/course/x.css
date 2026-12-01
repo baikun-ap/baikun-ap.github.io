@@ -807,3 +807,4 @@ a.mt-pdf:hover { border-color: var(--cyan); }
 .micro-answer p, .micro-explain { overflow-x: auto; }
 .la-ch { margin: 26px 0 0; }
 .la-notes li { overflow-x: auto; }
+.cul-badge { color: var(--cyan); margin: -4px 0 14px; }
