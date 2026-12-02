@@ -57,6 +57,7 @@ export interface CourseState {
   right?: Record<string, number>; // day -> answers given correctly
   reviews?: Record<string, number>; // day -> flashcards reviewed
   micro?: Record<string, MicroMark>; // quiz question id (microeconomics; culture "cul-…"; linear algebra "la-…"; calculus "ca-…") -> its last result
+  plan?: Record<string, MicroMark>; // exam-plan task id ("2026-12-14:0") -> ticked (ok 1) or unticked (ok 0), and when
   settings: CourseSettings;
 }
 
@@ -194,6 +195,10 @@ export function useCourse() {
       /** A microeconomics answer: remembered per question, and counted like any other answer. */
       markMicro(id: string, correct: boolean) {
         update((s) => touch({ ...s, micro: { ...s.micro, [id]: { ok: correct ? 1 : 0, at: Date.now() } }, ...(correct ? { right: bump(s.right, today()) } : {}) }, 1, correct ? 10 : 2));
+      },
+      /** Ticks a task of the exam plan on or off; not an answer, so no streak or xp. */
+      markPlan(id: string, done: boolean) {
+        update((s) => ({ ...s, plan: { ...s.plan, [id]: { ok: done ? 1 : 0, at: Date.now() } } }));
       },
       /** Results saved by an earlier build on this device only; anything already known wins. */
       importMicro(old: Record<string, 0 | 1>) {
