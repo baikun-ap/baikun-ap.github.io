@@ -51,7 +51,7 @@ export const PHASES: Phase[] = [
     noteEn: '2–14 December. The focus is linear algebra (19 sections in 9 days, then 3 mock exams). Alongside, 40 minutes a day of calculus chapters 1–3 for the midterm.',
     days: [
       day('2026-12-02', la(['1.3', '1.4']), ca('1.1', '1.3')),
-      day('2026-12-03', la(['1.5', '1.7']), ca('1.4', '1.6')),
+      day('2026-12-03', la(['1.5', '1.7']), ca('1.4', '1.6'), ['rest', 'Написать старшим (2025IET) про прошлые билеты; спросить преподавателей формат экзаменов и дату мидтерма по калькулусу', 'Message the year above (2025IET) for past papers; ask teachers about exam formats and the calculus midterm date']),
       day('2026-12-04', la(['2.1', '2.2']), ca('2.1', '2.3')),
       day('2026-12-05', la(['2.8', '2.9']), ['la', 'Задачи глав 1–2 без подсказок', 'Chapters 1–2 problems, no hints', '#/linear/problems'], ca('2.4', '2.6')),
       day('2026-12-06', la(['3.1', '3.2', '3.3']), ca('2.7', '2.9'), ['zh', 'Повтор уроков китайского этой недели + новые слова в карточки', 'Review this week’s Chinese lessons + add new words to cards', '#/course']),
