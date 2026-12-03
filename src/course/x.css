@@ -740,7 +740,7 @@ a.mt-pdf:hover { border-color: var(--cyan); }
 .micro-text { font-size: 18px; line-height: 1.5; margin: 6px 0; white-space: pre-line; }
 .micro-opts .opt { font-size: 16px; line-height: 1.4; }
 .micro-opts .opt b { margin-right: 6px; color: var(--cyan); }
-.micro-explain { border-left: 3px solid var(--cyan); padding: 6px 12px; margin: 12px 0; color: var(--ink-muted, inherit); }
+.micro-explain { border-left: 3px solid var(--cyan); padding: 6px 12px; margin: 12px 0; color: var(--ink-muted, inherit); white-space: pre-line; line-height: 1.55; }
 .micro-answer p, .micro-answer-text { font-size: 17px; font-weight: 600; margin: 6px 0; white-space: pre-line; }
 .micro-card { display: block; width: 100%; text-align: left; color: inherit; font: inherit; cursor: pointer; min-height: 200px; }
 .dash-micro { margin-top: 18px; }
@@ -807,6 +807,9 @@ a.mt-pdf:hover { border-color: var(--cyan); }
 .micro-answer p, .micro-explain { overflow-x: auto; }
 .la-ch { margin: 26px 0 0; }
 .la-notes li { overflow-x: auto; }
+.la-guide { display: grid; gap: 12px; margin: 0 0 8px; line-height: 1.6; }
+.la-guide p { margin: 0; overflow-x: auto; }
+.la-h { margin: 22px 0 10px; }
 .cul-badge { color: var(--cyan); margin: -4px 0 14px; }
 
 /* ---------- exam revision plan (#/exams/plan) ---------- */
