@@ -38,6 +38,9 @@ export default function Linear({ part, sub }: { part?: string; sub?: string }) {
     return (
       <Shell title={`§${sec.code} ${sec.title}`} back="#/linear">
         <p className="muted small">{t(sec.ru, sec.title)} · Lay, p. {sec.page} · {t('файл', 'file')} {sec.deck}</p>
+        <h2 className="h3 la-h">{t('Объяснение простыми словами', 'Explained simply')}</h2>
+        <div className="la-guide">{sec.guide.map((x, k) => <p key={k}><MathText s={t(x.ru, x.en)} /></p>)}</div>
+        <h2 className="h3 la-h">{t('Шпаргалка', 'Cheat sheet')}</h2>
         <ul className="cul-facts la-notes">{sec.notes.map((x, k) => <li key={k}><MathText s={t(x.ru, x.en)} /></li>)}</ul>
         <div className="row cul-go">
           <a className="btn primary lg" href={`#/linear/${part}/quiz`}>{t(`Тест и задачи · ${sec.questions.length}`, `Quiz and problems · ${sec.questions.length}`)}</a>

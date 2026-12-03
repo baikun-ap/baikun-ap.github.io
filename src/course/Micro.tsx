@@ -175,7 +175,7 @@ export function MicroPart({ items, onFinish, start, onAt, fmt = (s: string) => s
       ) : shown ? (
         <div className="panel micro-answer"><span className="small muted">{t('Ответ', 'Answer')}</span><p>{fmt(String(q.answer))}</p></div>
       ) : null}
-      {(decided || shown) && q.explain && <p className="micro-explain small">{fmt(q.explain)}</p>}
+      {(decided || shown) && q.explain && <p className="micro-explain small">{fmt(t(q.explainRu ?? q.explain, q.explain))}</p>}
       <div className="quiz-foot">
         {decided ? <><span className={`verdict ${ok ? 'ok' : 'no'}`}>{ok ? t('Верно!', 'Correct!') : choice ? <>{t('Ответ', 'Answer')}: {fmt(answerText(q))}</> : t('Повторим позже', 'We’ll come back to it')}</span>
           <button className="btn primary" onClick={next} autoFocus>{t('Дальше', 'Next')}</button></>
@@ -225,7 +225,7 @@ function Flip() {
       <button className="panel micro-card" onClick={() => setOpen(!open)} aria-expanded={open}>
         <span className="small muted">{q.id.toUpperCase()}</span>
         <p className="micro-text">{q.q}</p>
-        {open ? <><p className="micro-answer-text">{answerText(q)}</p>{q.explain && <p className="small muted">{q.explain}</p>}</>
+        {open ? <><p className="micro-answer-text">{answerText(q)}</p>{q.explain && <p className="small muted">{t(q.explainRu ?? q.explain, q.explain)}</p>}</>
           : <span className="small muted">{t('Нажми, чтобы увидеть ответ', 'Tap to see the answer')}</span>}
       </button>
       <div className="quiz-foot">

@@ -19,6 +19,8 @@ export interface MicroQ {
   answer: number | string;
   /** Why the answer is right: a line of reasoning, a formula, a graph to picture. */
   explain?: string;
+  /** The same explanation in Russian, shown when the interface is in Russian. */
+  explainRu?: string;
   /** Russian gloss of the question, for a quick check of the meaning. */
   ru?: string;
 }
