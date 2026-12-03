@@ -79,6 +79,7 @@ export function mergeCourse(local: CourseState, remote: CourseState): CourseStat
     right: byDay(local.right, remote.right),
     reviews: byDay(local.reviews, remote.reviews),
     ...(local.micro || remote.micro ? { micro: mergeMicro(local.micro, remote.micro) } : {}),
+    ...(local.plan || remote.plan ? { plan: mergeMicro(local.plan, remote.plan) } : {}),
     settings: local.settings,
   };
 }

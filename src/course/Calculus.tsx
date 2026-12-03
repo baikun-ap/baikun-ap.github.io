@@ -63,8 +63,8 @@ export default function Calculus({ part, sub }: { part?: string; sub?: string })
       <span className="eyebrow">{t('微积分 · КАЛЬКУЛУС', '微积分 · CALCULUS')}</span>
       <h1 className="serif h1">{t('Калькулус', 'Calculus')}</h1>
       <p className="muted lead">{t(
-        'Мидтерм 14 декабря, файнал в январе. По учебнику курса (Varberg, Purcell, Rigdon, «Calculus», 9-е изд., главы 1–5): в каждом параграфе конспект, тест и задачи с решением по шагам. Задачи того же типа, что в упражнениях и Sample Test Problems книги, но со своими числами — все ответы проверены. Какие главы будут на мидтерме, уточни у преподавателя: пробный мидтерм здесь — главы 1–3.',
-        'Midterm on 14 December, final in January. Built on the course book (Varberg, Purcell, Rigdon, Calculus, 9th ed., chapters 1–5): each section has notes, a quiz and problems with step-by-step solutions. The problems follow the book’s exercises and Sample Test Problems with fresh numbers — every answer is checked. Ask the teacher which chapters the midterm covers: the mock midterm here uses chapters 1–3.')}</p>
+        'Мидтерм 14 декабря, файнал 4 января (2026IET-2). По учебнику курса (Varberg, Purcell, Rigdon, «Calculus», 9-е изд., главы 1–5): в каждом параграфе конспект, тест и задачи с решением по шагам. Задачи того же типа, что в упражнениях и Sample Test Problems книги, но со своими числами — все ответы проверены. Какие главы будут на мидтерме, уточни у преподавателя: пробный мидтерм здесь — главы 1–3.',
+        'Midterm on 14 December, final on 4 January (2026IET-2). Built on the course book (Varberg, Purcell, Rigdon, Calculus, 9th ed., chapters 1–5): each section has notes, a quiz and problems with step-by-step solutions. The problems follow the book’s exercises and Sample Test Problems with fresh numbers — every answer is checked. Ask the teacher which chapters the midterm covers: the mock midterm here uses chapters 1–3.')}</p>
       <section className="stats">
         <div className="stat"><b>{all.length}</b><span>{t('заданий', 'tasks')}</span></div>
         <div className="stat"><b>{known}</b><span>{t('верно', 'right')}</span></div>
