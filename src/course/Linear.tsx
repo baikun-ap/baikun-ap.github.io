@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ALL_LINEAR, LINEAR, LINEAR_EXAM_SIZE } from '../content/linear';
+import { LA_ABC } from '../content/linear-easy';
 import type { MicroQ } from '../content/micro';
 import { shuffle } from './exercises';
 import { fmtMath, MathText } from './MathText';
@@ -10,8 +11,10 @@ import { t } from '../i18n';
 
 /**
  * Linear Algebra for the final: each section of the course slides (Lay,
- * sections 1.3–5.2) with notes, a quiz and problems with worked solutions; a
- * mixed mock test, problems only, and the questions last missed. Results are
+ * sections 1.3–5.2) with a plain-words explanation, a cheat sheet, a quiz and
+ * problems with step-by-step solutions; an "ABC" page on how to read matrices
+ * and row operations; a mixed mock test, problems only, and the questions last
+ * missed. Results are
  * kept with the other quiz results in the synced progress (ids "la-…").
  */
 
@@ -23,11 +26,22 @@ export default function Linear({ part, sub }: { part?: string; sub?: string }) {
   const m = (id: string) => state.micro?.[id]?.ok;
   const run = (title: string, make: () => MicroQ[], back = '#/linear') => (
     <Shell title={title} back={back}>
+      <AbcLink />
       <Runner key={`${part}/${sub}`} make={make} backHref={back} backLabel={t('Назад', 'Back')}
         run={(items, done, start, onAt) => <MicroPart items={items} onFinish={done} start={start} onAt={onAt} fmt={fmtMath} />} />
     </Shell>
   );
   const isProblem = (q: MicroQ) => !q.options?.length;
+
+  if (part === 'abc') {
+    return (
+      <Shell title={t('Азбука: как читать записи', 'ABC: how to read the notation')} back="#/linear">
+        <p className="muted small">{t('Начни отсюда. Здесь объяснено, что значат таблицы, стрелки и записи вроде R2 − 3R1 в решениях.', 'Start here. This explains what the tables, arrows and notes like R2 − 3R1 in the solutions mean.')}</p>
+        <div className="la-guide">{LA_ABC.map((x, k) => <p key={k}><MathText s={t(x.ru, x.en)} /></p>)}</div>
+        <div className="row cul-go"><a className="btn primary lg" href="#/linear/1-3">{t('К первому параграфу →', 'To the first section →')}</a></div>
+      </Shell>
+    );
+  }
 
   if (part === 'exam') return run(t(`Пробный тест · ${LINEAR_EXAM_SIZE} заданий`, `Mock test · ${LINEAR_EXAM_SIZE} tasks`), () => shuffle(all).slice(0, LINEAR_EXAM_SIZE));
   if (part === 'problems') return run(t('Только задачи с решением', 'Worked problems only'), () => shuffle(all.filter(isProblem)));
@@ -38,6 +52,7 @@ export default function Linear({ part, sub }: { part?: string; sub?: string }) {
     return (
       <Shell title={`§${sec.code} ${sec.title}`} back="#/linear">
         <p className="muted small">{t(sec.ru, sec.title)} · Lay, p. {sec.page} · {t('файл', 'file')} {sec.deck}</p>
+        <AbcLink />
         <h2 className="h3 la-h">{t('Объяснение простыми словами', 'Explained simply')}</h2>
         <div className="la-guide">{sec.guide.map((x, k) => <p key={k}><MathText s={t(x.ru, x.en)} /></p>)}</div>
         <h2 className="h3 la-h">{t('Шпаргалка', 'Cheat sheet')}</h2>
@@ -72,6 +87,7 @@ export default function Linear({ part, sub }: { part?: string; sub?: string }) {
       </section>
       <div className="row">
         <a className="btn primary lg" href="#/linear/exam">{t(`Пробный тест: ${LINEAR_EXAM_SIZE} заданий`, `Mock test: ${LINEAR_EXAM_SIZE} tasks`)}</a>
+        <a className="btn lg" href="#/linear/abc">{t('Азбука: как читать записи', 'ABC: how to read the notation')}</a>
         <a className="btn lg" href="#/linear/problems">{t('Только задачи', 'Problems only')}</a>
         {wrong > 0 && <a className="btn lg" href="#/linear/mistakes">{t(`Ошибки · ${wrong}`, `Mistakes · ${wrong}`)}</a>}
       </div>
@@ -95,6 +111,10 @@ export default function Linear({ part, sub }: { part?: string; sub?: string }) {
       ))}
     </div>
   );
+}
+
+function AbcLink() {
+  return <a className="small la-abc-link" href="#/linear/abc">{t('Непонятны записи вроде R2 − 2R1? → Азбука', 'Notes like R2 − 2R1 unclear? → ABC')}</a>;
 }
 
 function Shell({ title, back, children }: { title: string; back: string; children: ReactNode }) {

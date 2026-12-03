@@ -173,7 +173,7 @@ export function MicroPart({ items, onFinish, start, onAt, fmt = (s: string) => s
           ))}
         </div>
       ) : shown ? (
-        <div className="panel micro-answer"><span className="small muted">{t('Ответ', 'Answer')}</span><p>{fmt(String(q.answer))}</p></div>
+        <div className="panel micro-answer"><span className="small muted">{t('Ответ', 'Answer')}</span><p>{fmt(t(q.answerRu ?? String(q.answer), String(q.answer)))}</p></div>
       ) : null}
       {(decided || shown) && q.explain && <p className="micro-explain small">{fmt(t(q.explainRu ?? q.explain, q.explain))}</p>}
       <div className="quiz-foot">

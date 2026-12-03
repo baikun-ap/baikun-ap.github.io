@@ -21,6 +21,8 @@ export interface MicroQ {
   explain?: string;
   /** The same explanation in Russian, shown when the interface is in Russian. */
   explainRu?: string;
+  /** For an open problem: the worked solution in Russian (answer holds the English one). */
+  answerRu?: string;
   /** Russian gloss of the question, for a quick check of the meaning. */
   ru?: string;
 }
