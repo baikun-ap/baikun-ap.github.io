@@ -7,6 +7,7 @@ import { Progress, Runner, WritePart, readLS, writeLS, useAt, type Result, type 
 import { speak, speakSequence, stopSpeaking } from '../lib/speech';
 import { t } from '../i18n';
 import { FINAL_REPLIES, FINAL_TALKS, finalDictation } from '../content/listening-final';
+import Book from './Book';
 
 /**
  * Listening midterm practice from 《汉语听力教程》 Book 1, lessons 6–8: hear a
@@ -74,6 +75,7 @@ export default function Listening({ sub, mode = 'midterm' }: { sub?: string; mod
     write: (final ? [...DICTATION, ...finalDictation()] : DICTATION).filter((x) => sel.includes(x.lesson)),
   }), [sel, final]);
 
+  if (final && (sub === 'book' || sub?.startsWith('book-'))) return <Book lesson={Number(sub.slice(5)) || undefined} />;
   const back = { backHref: M.base, backLabel: t('К аудированию', 'Back to listening') };
   const part = PARTS.find((p) => p.key === sub);
   if (part) {
@@ -111,6 +113,14 @@ export default function Listening({ sub, mode = 'midterm' }: { sub?: string; mod
           })}
         </div>
       </section>
+
+      {final && (
+        <a className="panel paper-sec bk-link" href={`${M.base}/book`}>
+          <span className="paper-n zh">册</span>
+          <div><h3>{t('Тетрадь: уроки 8–15 из книги', 'Workbook: lessons 8–15 from the book')}</h3>
+            <p className="small muted">{t('Все задания стр. 32–78 пустыми, как в чистой книге: слушай записи книги и отвечай здесь.', 'Every task of pp. 32–78, blank as in a new book: play the book’s recordings and answer here.')}</p></div>
+        </a>
+      )}
 
       <div className="paper-list">
         {PARTS.map((p, k) => (
