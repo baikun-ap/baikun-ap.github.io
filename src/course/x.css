@@ -901,3 +901,23 @@ a.mt-pdf:hover { border-color: var(--cyan); }
 .bk-w { font: inherit; font-size: 18px; padding: 0 3px; margin: 0 1px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink); cursor: pointer; }
 .bk-w.on { border-bottom-color: var(--cyan); color: var(--cyan); font-weight: 700; }
 .bk-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+
+/* Tones by ear (ToneEar) */
+.ear { display: grid; gap: 12px; }
+.ear-card { display: grid; gap: 14px; }
+.ear-start { display: grid; gap: 10px; justify-items: start; }
+.ear-play { gap: 8px; flex-wrap: wrap; }
+.ear-sylls { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.ear-syl p { margin: 0 0 6px; }
+.ear-tones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ear-t { min-height: 72px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; text-align: center; line-height: 1.15; }
+.ear-t b { font-size: 20px; }
+.ear-t .ear-mark { font-size: 24px; line-height: 1; }
+.ear-t .small { font-size: 11px; }
+.ear-t.on { border-color: var(--cyan); background: var(--blue-wash); }
+.ear-result { display: grid; gap: 8px; justify-items: start; }
+.ear-word { margin: 0; font-size: 22px; }
+.ear-word .zh { font-size: 30px; margin-right: 6px; }
+.ear-stats h3 { margin: 0 0 6px; }
+.ear-pertone { gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.ear-conf { margin: 4px 0 10px; padding-left: 20px; }
