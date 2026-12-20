@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BOOK, BOOK_URL, PARTS, TASKS, splitLine, splitTones, type BookLesson, type Item, type Piece, type Section, type Syl } from '../content/listening-book';
+import { BOOK, BOOK_URL, PARTS, TASKS, keyed as withKey, splitLine, splitTones, type BookLesson, type Item, type Piece, type Section, type Syl } from '../content/listening-book';
 import { autoMark, markTone } from './exercises';
 import { readLS, writeLS } from './Write';
 import type { Tone } from '../lib/pinyin';
@@ -9,8 +9,8 @@ import { t } from '../i18n';
  * A blank copy of the 《汉语听力教程》 Book 1 workbook, lessons 8–15. The
  * learner plays the book's own recordings (the QR code on the cover) and
  * fills the tasks in here, as many times as he likes. Answers stay on the
- * device; only tasks whose answer does not depend on the recording are
- * marked (see listening-book.ts).
+ * device. After "Check" each task is marked against the book's own answer
+ * key (listening-book-keys.ts); open answers show the book's model answer.
  */
 
 const BASE = '#/exams/listen/book';
@@ -35,11 +35,25 @@ const inputs = (l: BookLesson) => l.secs.flatMap((s, i) => s.items.map((it, k) =
 
 const sylsOf = (pieces: Piece[]) => pieces.filter((p): p is Syl => typeof p !== 'string');
 const sylsOfLine = (text: string) => splitLine(text).flatMap((x) => (typeof x === 'string' ? [] : sylsOf(x.u)));
+/** Loose comparison of typed answers: case, spaces, punctuation and 元 do not count. */
+const norm = (s: string) => s.normalize('NFC').toLowerCase().replace(/[\s，。？！、,?!“”"'’‘…·:：;；()（）《》]/g, '').replace(/元/g, '').replace(/\.$/, '');
+const alts = (k: string) => k.split('/').map(norm);
+/** The tappable pieces of a stress line: characters for Chinese, words for pinyin. */
+const stressWords = (text: string) => (/[一-鿿]/.test(text) ? [...text] : text.split(/(\s+)/));
+const wordParts = (w: string) => w.normalize('NFC').toLowerCase().split(/[\s，。？！、,.?!:：]+/).filter(Boolean);
 /** Is an item keyed, and is its answer right? undefined = nothing to mark. */
 function grade(it: Item, v: Val | undefined): boolean | undefined {
   if (it.k === 'gap' && it.key) {
     const a = (v as string[] | undefined) ?? [];
-    return it.key.every((k, i) => (a[i] ?? '').trim().toLowerCase() === k);
+    return it.key.every((k, i) => alts(k).includes(norm(a[i] ?? '')));
+  }
+  if (it.k === 'pick' && it.a !== undefined) return ((v as number[] | undefined) ?? [])[0] === it.a;
+  if (it.k === 'tf' && it.a !== undefined) return v === it.a;
+  if (it.k === 'free' && it.a && !it.open) return alts(it.a).includes(norm((v as string | undefined) ?? ''));
+  if (it.k === 'stress' && it.a) {
+    const w = stressWords(it.text), key = it.a.map((x) => x.normalize('NFC').toLowerCase());
+    const sel = ((v as number[] | undefined) ?? []).map((j) => w[j] ?? '');
+    return sel.length > 0 && sel.every((x) => wordParts(x).some((p) => key.includes(p)));
   }
   if ((it.k === 'tone' && it.key) || it.k === 'line') {
     const syls = it.k === 'tone' ? sylsOf(splitTones(it.py)) : sylsOfLine(it.text);
@@ -65,8 +79,8 @@ function Index() {
         '《汉语听力教程》 том 1, стр. 32–78: все задания на аудирование, пустые, как в чистой книге. Включай запись книги (QR на обложке, номер записи стоит у каждого задания, например 8-1 = HTJ3-1-8-1) и отвечай здесь. Ответы сохраняются на этом устройстве, их можно стереть и пройти заново.',
         '《汉语听力教程》 Book 1, pp. 32–78: every listening task, blank as in a new book. Play the book’s recording (the QR code on the cover; each task shows its number, e.g. 8-1 = HTJ3-1-8-1) and answer here. Answers stay on this device; clear them to start again.')}</p>
       <p className="small muted">{t(
-        'Проверяются только задания, где ответ не зависит от записи: тоны настоящих слов и чэнъюев, инициали пар реальных слов. Что именно звучит на записи, в книге не напечатано, поэтому остальное сайт сохраняет, но не оценивает — сверяй с учителем.',
-        'Only tasks whose answer does not depend on the recording are marked: tones of real words and idioms, initials of pairs of real words. The book does not print what the recordings say, so everything else is saved but not marked — check it with your teacher.')}</p>
+        'Ответы взяты из самой книги (тексты записей и ответы). «Проверить» сверяет задание с ними; там, где ответ свободный (задай вопрос, ответь на вопрос), сайт показывает ответ книги, а сверяешь ты сам. Задания «послушай и повтори» не проверяются.',
+        'The answers come from the book itself (recording texts and answers). “Check” marks a task against them; where the answer is free (ask a question, answer a question) the site shows the book’s answer for you to compare. “Read after the recording” tasks are not marked.')}</p>
       <a className="chip" href={BOOK_URL} target="_blank" rel="noreferrer">🎧 {t('Записи книги (blcup.com)', 'The book’s recordings (blcup.com)')}</a>
       <div className="paper-list">
         {BOOK.map((l) => {
@@ -108,12 +122,14 @@ function LessonPage({ L }: { L: BookLesson }) {
   );
 }
 
-function SectionCard({ sec, i, vals, checked, set, onCheck, onClear }: { sec: Section; i: number; vals: Record<string, Val>; checked: boolean; set: (id: string, v: Val) => void; onCheck: () => void; onClear: () => void }) {
+function SectionCard({ sec: raw, i, vals, checked, set, onCheck, onClear }: { sec: Section; i: number; vals: Record<string, Val>; checked: boolean; set: (id: string, v: Val) => void; onCheck: () => void; onClear: () => void }) {
+  const sec = withKey(raw);
   const T = TASKS[sec.task];
   const id = (k: number) => `${i}.${k}`;
   const marks = sec.items.map((it, k) => grade(it, vals[id(k)]));
   const keyed = marks.filter((m) => m !== undefined).length;
   const right = marks.filter((m) => m === true).length;
+  const opens = sec.items.filter((it) => it.k === 'free' && it.open).length;
   const anyInput = sec.items.some((it) => it.k !== 'show');
   const list = sec.items.some((it) => it.k === 'gap' || it.k === 'free' || it.k === 'tone');
   return (
@@ -122,15 +138,19 @@ function SectionCard({ sec, i, vals, checked, set, onCheck, onClear }: { sec: Se
       <h3 className="zh bk-zh">{T.zh}</h3>
       <p className="small muted bk-instr">{T.en}<br />{t(T.ru, '')}</p>
       {sec.note && <p className="small muted">{t(sec.note.ru, sec.note.en)}</p>}
+      {sec.keyNote && <p className="small muted">{t(sec.keyNote.ru, sec.keyNote.en)}</p>}
       <div className={list ? 'bk-items bk-grid' : 'bk-items'}>
-        {sec.items.map((it, k) => <ItemView key={k} it={it} v={vals[id(k)]} set={(v) => set(id(k), v)} mark={checked ? marks[k] : undefined} finals={sec.task === 'finals'} />)}
+        {sec.items.map((it, k) => <ItemView key={k} it={it} v={vals[id(k)]} set={(v) => set(id(k), v)} mark={checked ? marks[k] : undefined} done={checked} finals={sec.task === 'finals'} />)}
       </div>
       {anyInput && (
         <div className="quiz-foot bk-foot">
           {keyed > 0 && (checked
             ? <span className={`verdict ${right === keyed ? 'ok' : 'bad'}`}>{t(`Верно ${right} из ${keyed}`, `${right} of ${keyed} correct`)}</span>
             : <button className="btn primary" onClick={onCheck}>{t('Проверить', 'Check')}</button>)}
-          {keyed === 0 && <span className="small muted">{t('Ключа нет: ответ зависит от записи', 'No key: the answer depends on the recording')}</span>}
+          {keyed === 0 && opens > 0 && (checked
+            ? <span className="small muted">{t('Сравни свои ответы с ответами книги', 'Compare your answers with the book’s')}</span>
+            : <button className="btn primary" onClick={onCheck}>{t('Показать ответы', 'Show answers')}</button>)}
+          {keyed === 0 && opens === 0 && <span className="small muted">{t('Ключа нет: ответ зависит от записи', 'No key: the answer depends on the recording')}</span>}
           <button className="btn" onClick={() => { if (window.confirm(t('Стереть ответы этого задания?', 'Clear this task’s answers?'))) onClear(); }}>{t('Стереть', 'Clear')}</button>
         </div>
       )}
@@ -138,7 +158,7 @@ function SectionCard({ sec, i, vals, checked, set, onCheck, onClear }: { sec: Se
   );
 }
 
-function ItemView({ it, v, set, mark, finals }: { it: Item; v: Val | undefined; set: (v: Val) => void; mark: boolean | undefined; finals: boolean }) {
+function ItemView({ it, v, set, mark, done, finals }: { it: Item; v: Val | undefined; set: (v: Val) => void; mark: boolean | undefined; done: boolean; finals: boolean }) {
   const cls = mark === undefined ? '' : mark ? 'ok' : 'bad';
   switch (it.k) {
     case 'show':
@@ -184,11 +204,11 @@ function ItemView({ it, v, set, mark, finals }: { it: Item; v: Val | undefined; 
     case 'pick': {
       const a = (v as number[]) ?? [];
       return (
-        <div className="bk-item bk-pick">
+        <div className={`bk-item bk-pick ${cls}`}>
           <b className="bk-n">{it.n}.</b>
           <div className="paper-ab">
             {it.opts.map((o, j) => (
-              <button key={j} className={`opt ${a.includes(j) ? 'on' : ''}`} aria-pressed={a.includes(j)} onClick={() => set(a.includes(j) ? a.filter((x) => x !== j) : [j])}>
+              <button key={j} className={`opt ${a.includes(j) ? 'on' : ''} ${done && it.a !== undefined ? (j === it.a ? 'ok' : a.includes(j) ? 'bad' : '') : ''}`} aria-pressed={a.includes(j)} onClick={() => set(a.includes(j) ? a.filter((x) => x !== j) : [j])}>
                 <b>{'ABCD'[j]}.</b> <span className={/[一-鿿]/.test(o) ? 'zh' : 'bk-py'}>{o}</span>
               </button>
             ))}
@@ -198,32 +218,37 @@ function ItemView({ it, v, set, mark, finals }: { it: Item; v: Val | undefined; 
     }
     case 'tf':
       return (
-        <div className="bk-item bk-tf">
+        <div className={`bk-item bk-tf ${cls}`}>
           <span className="bk-n">{it.n}</span> <span className={/[一-鿿]/.test(it.text) ? 'zh' : 'bk-py'}>{it.text}</span>
           <span className="bk-tfb">
             <button className={`chip ${v === true ? 'on' : ''}`} aria-pressed={v === true} onClick={() => set(v === true ? null : true)}>✓</button>
             <button className={`chip ${v === false ? 'on' : ''}`} aria-pressed={v === false} onClick={() => set(v === false ? null : false)}>✗</button>
           </span>
+          {mark === false && it.a !== undefined && <span className="small bk-key">{t('Ответ', 'Answer')}: {it.a ? '✓' : '✗'}</span>}
         </div>
       );
     case 'free':
       return (
-        <label className="bk-item bk-free">
+        <label className={`bk-item bk-free ${cls}`}>
           <span className="bk-n">{it.n}.</span>{it.label && <span className="zh bk-label">{it.label}</span>}
           <input className="search bk-in wide" value={(v as string) ?? ''} autoCapitalize="off" autoCorrect="off" spellCheck={false}
             onChange={(e) => set(autoMark(e.target.value))} />
+          {done && it.a && (it.open || mark === false) && (
+            <span className="small bk-key bk-ans">{it.open ? t('Ответ книги', 'The book’s answer') : t('Ответ', 'Answer')}: <span className={/[一-鿿]/.test(it.a) ? 'zh' : 'bk-py'}>{it.a}</span></span>
+          )}
         </label>
       );
     case 'stress': {
       const zh = /[一-鿿]/.test(it.text);
-      const words = zh ? [...it.text] : it.text.split(/(\s+)/);
+      const words = stressWords(it.text);
       const a = (v as number[]) ?? [];
       return (
-        <div className="bk-item bk-stress">
+        <div className={`bk-item bk-stress ${cls}`}>
           <b className="bk-n">{it.n}.</b>{' '}
           {words.map((w, j) => (/^\s+$/.test(w) || /^[，。？！、：；]$/.test(w)
             ? <span key={j}>{w}</span>
             : <button key={j} className={`bk-w ${zh ? 'zh' : ''} ${a.includes(j) ? 'on' : ''}`} aria-pressed={a.includes(j)} onClick={() => set(a.includes(j) ? a.filter((x) => x !== j) : [...a, j])}>{w}</button>))}
+          {mark === false && it.a && <span className="small bk-key">{t('Ударение', 'Stress')}: <span className={zh ? 'zh' : 'bk-py'}>{zh ? it.a.join('') : it.a.join(' … ')}</span></span>}
         </div>
       );
     }
