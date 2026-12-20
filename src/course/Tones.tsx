@@ -5,14 +5,16 @@ import Home from '../components/Home';
 import Session from '../components/Session';
 import Library from '../components/Library';
 import ToneSettings from '../components/Settings';
+import ToneEar from './ToneEar';
 
 /**
- * The earlier tone trainer, kept whole: hearing tones, minimal pairs and the
- * pitch tracker that draws your voice against the model contour.
+ * Tones: first the ear trainer on two-syllable words from the listening book
+ * (ToneEar), then the earlier trainer, kept whole: hearing tones, minimal
+ * pairs and the pitch tracker that draws your voice against the model contour.
  */
-export default function Tones() {
+export default function Tones({ part }: { part?: string }) {
   const { state, actions } = useAppState();
-  const [tab, setTab] = useState<'home' | 'session' | 'library' | 'settings'>('home');
+  const [tab, setTab] = useState<'ear' | 'home' | 'session' | 'library' | 'settings'>(part === 'syllables' ? 'home' : 'ear');
   if (!state) return <div className="page"><p className="muted">{t('Загружаю…', 'Loading…')}</p></div>;
   return (
     <div className="page tones-page">
@@ -20,13 +22,14 @@ export default function Tones() {
         <>
           <h1 className="serif h1">{t('Тоны', 'Tones')}</h1>
           <div className="seg">
-            {([['home', t('Тренировка', 'Practice')], ['library', t('Слоги', 'Syllables')], ['settings', t('Настройки тонов', 'Tone settings')]] as const).map(([k, label]) => (
+            {([['ear', t('Слова на слух', 'Words by ear')], ['home', t('Слоги', 'Syllables')], ['library', t('Все слоги', 'All syllables')], ['settings', t('Настройки тонов', 'Tone settings')]] as const).map(([k, label]) => (
               <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{label}</button>
             ))}
           </div>
         </>
       )}
       <div className="legacy">
+        {tab === 'ear' && <ToneEar />}
         {tab === 'home' && <Home state={state} onStart={() => setTab('session')} />}
         {tab === 'session' && <Session state={state} onAnswer={actions.answer} onFinish={actions.finishSession} onExit={() => setTab('home')} />}
         {tab === 'library' && <Library state={state} />}

@@ -107,7 +107,7 @@ export default function App() {
       case 'write': page = <WritePage go={route[1]} />; break;
       case 'parts': page = <PartsPage char={route[1]} />; break;
       case 'pinyin': page = <Pinyin />; break;
-      case 'tones': page = <Tones />; break;
+      case 'tones': page = <Tones part={route[1]} />; break;
       case 'grammar': page = <Grammar />; break;
       case 'hanzi': page = <Hanzi char={route[1]} />; break;
       case 'settings': page = <Settings />; break;

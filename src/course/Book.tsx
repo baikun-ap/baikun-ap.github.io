@@ -81,7 +81,10 @@ function Index() {
       <p className="small muted">{t(
         'Ответы взяты из самой книги (тексты записей и ответы). «Проверить» сверяет задание с ними; там, где ответ свободный (задай вопрос, ответь на вопрос), сайт показывает ответ книги, а сверяешь ты сам. Задания «послушай и повтори» не проверяются.',
         'The answers come from the book itself (recording texts and answers). “Check” marks a task against them; where the answer is free (ask a question, answer a question) the site shows the book’s answer for you to compare. “Read after the recording” tasks are not marked.')}</p>
-      <a className="chip" href={BOOK_URL} target="_blank" rel="noreferrer">🎧 {t('Записи книги (blcup.com)', 'The book’s recordings (blcup.com)')}</a>
+      <div className="row">
+        <a className="chip" href={BOOK_URL} target="_blank" rel="noreferrer">🎧 {t('Записи книги (blcup.com)', 'The book’s recordings (blcup.com)')}</a>
+        <a className="chip" href="#/tones/ear">{t('Путаешь тоны? Тренажёр на слух', 'Mixing up tones? Ear trainer')} →</a>
+      </div>
       <div className="paper-list">
         {BOOK.map((l) => {
           const s = load(l.n), all = inputs(l), done = all.filter((x) => filled(x.it, s.v[x.id])).length;
