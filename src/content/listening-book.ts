@@ -1,5 +1,6 @@
 import { REPLIES, TALKS, type Reply, type Talk } from './listening-midterm';
 import { FINAL_REPLIES, FINAL_TALKS } from './listening-final';
+import { KEYS } from './listening-book-keys';
 
 /**
  * 《汉语听力教程》 (3rd ed.) Book 1, lessons 8–15 (pp. 32–78), as a blank
@@ -7,11 +8,11 @@ import { FINAL_REPLIES, FINAL_TALKS } from './listening-final';
  * the number of its recording (8-1 is HTJ3-1-8-1 on the publisher's page).
  * The learner plays the book's own recording elsewhere and answers here.
  *
- * Only what is printed is copied. A key is given only where the answer does
- * not depend on the recording: the tones of real words and idioms, and the
- * initials of minimal pairs whose two words are both real. Everything else
- * (which word was heard, which option fits a dialogue) is saved but not
- * marked, because the recordings' texts are not printed in the book.
+ * Only what is printed is copied. The keys given here are those that do not
+ * depend on the recording (tones of real words and idioms, initials of
+ * minimal pairs of real words); every other answer comes from the book's
+ * own 文本与答案 pages, in listening-book-keys.ts, and is merged in by
+ * `keyed()` below.
  *
  * Notation:
  * - gap text: `_` is a blank;
@@ -24,10 +25,10 @@ export type Item =
   | { k: 'gap'; text: string; key?: string[]; note?: string }
   | { k: 'tone'; py: string; key: boolean }
   | { k: 'line'; n: string; text: string }
-  | { k: 'pick'; n: string; opts: string[] }
-  | { k: 'tf'; n: string; text: string }
-  | { k: 'free'; n: string; label?: string }
-  | { k: 'stress'; n: string; text: string }
+  | { k: 'pick'; n: string; opts: string[]; a?: number }
+  | { k: 'tf'; n: string; text: string; a?: boolean }
+  | { k: 'free'; n: string; label?: string; a?: string; open?: boolean }
+  | { k: 'stress'; n: string; text: string; a?: string[] }
   | { k: 'show'; text: string; note?: string };
 
 export type Task =
@@ -488,6 +489,26 @@ export const BOOK: BookLesson[] = [
     ],
   },
 ];
+
+/* ---------- answer key ---------- */
+
+/** A section with the book's answers (listening-book-keys.ts) filled in. */
+export function keyed(sec: Section): Section & { keyNote?: { ru: string; en: string } } {
+  const K = KEYS[sec.track];
+  if (!K) return sec;
+  const items = sec.items.map((it, i): Item => {
+    const k = K.items[i];
+    if (!k) return it;
+    if ('gap' in k && it.k === 'gap') return { ...it, key: k.gap.split(','), note: k.note ?? it.note };
+    if ('pick' in k && it.k === 'pick') return { ...it, a: k.pick };
+    if ('tf' in k && it.k === 'tf') return { ...it, a: k.tf };
+    if ('py' in k && it.k === 'tone') return { k: 'tone', py: k.py, key: true };
+    if ('say' in k && it.k === 'free') return { ...it, a: k.say, open: k.open };
+    if ('stress' in k && it.k === 'stress') return { ...it, a: k.stress };
+    return it;
+  });
+  return { ...sec, items, keyNote: K.note };
+}
 
 /* ---------- tones ---------- */
 

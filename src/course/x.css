@@ -873,6 +873,7 @@ a.mt-pdf:hover { border-color: var(--cyan); }
 .bk-long .bk-in { width: 110px; }
 .bk-long { grid-column: 1 / -1; line-height: 2.4; }
 .bk-key { display: block; line-height: 1.5; margin-top: 4px; }
+.bk-ans { grid-column: 1 / -1; }
 .bk-free { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 6px; line-height: 1.4; }
 .bk-free .bk-in.wide { grid-column: 1 / -1; }
 .bk-label { font-size: 16px; }
